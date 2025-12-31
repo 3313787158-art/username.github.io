@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026元旦烟花祝福</title>
+    <title>2026元旦烟花秀</title>
     <style>
         * {
             margin: 0;
@@ -15,118 +15,165 @@
             background: #000;
             overflow: hidden;
             font-family: 'Microsoft YaHei', sans-serif;
+            cursor: crosshair;
         }
         
         canvas {
             display: block;
-            cursor: crosshair;
         }
         
-        .message {
+        .title {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: clamp(2rem, 10vw, 5rem);
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+            z-index: 10;
+            animation: fadeIn 3s ease-in-out;
+        }
+        
+        .subtitle {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: clamp(1rem, 5vw, 2rem);
+            text-align: center;
+            text-shadow: 0 0 5px #fff;
+            z-index: 10;
+            animation: fadeIn 4s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+        
+        .wishes {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            color: #fff;
-            font-size: clamp(1.5rem, 8vw, 4rem);
-            font-weight: bold;
-            text-align: center;
-            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00ff, 0 0 40px #ff00ff, 0 0 50px #ff00ff;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
             z-index: 10;
-            animation: glow 2s ease-in-out infinite alternate, float 3s ease-in-out infinite;
+            margin-top: 80px;
+            width: 80%;
+            max-width: 400px;
         }
         
-        @keyframes glow {
+        .wish {
+            color: #fff;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            text-align: center;
+            text-shadow: 0 0 5px #fff, 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: wishFloat 4s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .wish:nth-child(1) {
+            animation-delay: 0s;
+            animation-name: wishFloat, wishFadeIn;
+        }
+        
+        .wish:nth-child(2) {
+            animation-delay: 0.5s;
+            animation-name: wishFloat, wishFadeIn;
+        }
+        
+        .wish:nth-child(3) {
+            animation-delay: 1s;
+            animation-name: wishFloat, wishFadeIn;
+        }
+        
+        .wish:nth-child(4) {
+            animation-delay: 1.5s;
+            animation-name: wishFloat, wishFadeIn;
+        }
+        
+        @keyframes wishFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes wishFadeIn {
             from {
-                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00ff, 0 0 40px #ff00ff, 0 0 50px #ff00ff;
+                opacity: 0;
+                transform: translateY(20px);
             }
             to {
-                text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6;
-            }
-        }
-        
-        @keyframes float {
-            0%, 100% {
-                transform: translate(-50%, -50%);
-            }
-            50% {
-                transform: translate(-50%, -55%);
-            }
-        }
-        
-        .sub-message {
-            position: absolute;
-            top: 65%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #fff;
-            font-size: clamp(0.8rem, 4vw, 1.8rem);
-            text-align: center;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-            z-index: 10;
-            animation: fadeInOut 4s ease-in-out infinite;
-        }
-        
-        @keyframes fadeInOut {
-            0%, 100% {
-                opacity: 0.7;
-            }
-            50% {
                 opacity: 1;
+                transform: translateY(0);
             }
         }
         
-        .instructions {
-            position: absolute;
-            bottom: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.8);
-            font-size: clamp(0.7rem, 3vw, 1.2rem);
-            text-align: center;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-            z-index: 10;
-        }
-        
-        .music-control {
+        .controls {
             position: absolute;
             bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: 90vw;
             z-index: 10;
         }
         
-        .music-btn {
+        .btn {
             background: rgba(255, 255, 255, 0.2);
             border: 2px solid rgba(255, 255, 255, 0.5);
             color: #fff;
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: clamp(0.7rem, 3vw, 1rem);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
             cursor: pointer;
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            min-width: 80px;
+            flex: 1;
+            max-width: 120px;
         }
         
-        .music-btn:hover {
+        .btn:hover {
             background: rgba(255, 255, 255, 0.3);
             border-color: #fff;
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-        }
-        
-        .music-btn:active {
-            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
     <canvas id="canvas"></canvas>
-    <div class="message">2026新年快乐</div>
-    <div class="sub-message">愿新的一年里，万事如意，心想事成！</div>
-    <div class="instructions">点击屏幕发射烟花</div>
+    <div class="title">2026</div>
+    <div class="subtitle">元旦快乐</div>
+    <div class="wishes">
+        <div class="wish">万事如意</div>
+        <div class="wish">心想事成</div>
+        <div class="wish">身体健康</div>
+        <div class="wish">阖家欢乐</div>
+    </div>
+    <div class="controls">
+        <button id="playBtn" class="btn">🎆 发射烟花</button>
+        <button id="autoBtn" class="btn">🔄 自动模式</button>
+        <button id="musicBtn" class="btn">🎵 播放音乐</button>
+        <button id="clearBtn" class="btn">🗑️ 清空</button>
+    </div>
     
     <!-- 新年音乐 -->
     <audio id="music" loop autoplay muted playsinline>
@@ -134,18 +181,12 @@
         您的浏览器不支持音频元素。
     </audio>
     
-    <!-- 音乐控制按钮 -->
-    <div class="music-control">
-        <button id="playBtn" class="music-btn">🔊 播放音乐</button>
-        <button id="pauseBtn" class="music-btn">🔇 暂停音乐</button>
-    </div>
-    
     <script>
-        // 获取Canvas元素和上下文
+        // 初始化模块
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
         
-        // 设置Canvas大小为窗口大小
+        // 设置画布尺寸
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -153,18 +194,24 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
         
-        // 烟花数组
-        const fireworks = [];
-        // 粒子数组
-        const particles = [];
+        // 颜色常量定义
+        const COLORS = {
+            FIREWORK: ['#ff0000', '#ff6600', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff', '#ffffff'],
+            BACKGROUND: 'rgba(0, 0, 0, 0.1)',
+            STAR: '#ffffff'
+        };
         
-        // 颜色数组 - 增加更多华丽的颜色
-        const colors = [
-            '#ff0000', '#ff6600', '#ffff00', '#00ff00',
-            '#00ffff', '#0000ff', '#ff00ff', '#ffffff',
-            '#ff9900', '#cc00ff', '#33ff33', '#33ccff',
-            '#ff33cc', '#ff3366', '#9933ff', '#00ff99'
-        ];
+        // 全局配置参数
+        const CONFIG = {
+            GRAVITY: 0.1,
+            FRICTION: 0.98,
+            FPS: 60
+        };
+        
+        // 粒子系统
+        const fireworks = [];
+        const particles = [];
+        const stars = [];
         
         // 随机数生成函数
         function random(min, max) {
@@ -176,55 +223,73 @@
             return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
         }
         
-        // 烟花类
+        // 初始化星星背景
+        function initStars() {
+            for (let i = 0; i < 100; i++) {
+                stars.push({
+                    x: random(0, canvas.width),
+                    y: random(0, canvas.height * 0.5),
+                    size: random(1, 2),
+                    opacity: random(0.3, 1),
+                    twinkleSpeed: random(0.01, 0.03)
+                });
+            }
+        }
+        initStars();
+        
+        // 烟花弹体类
         class Firework {
             constructor(x, y) {
                 this.x = x;
                 this.y = y;
                 this.startX = x;
                 this.startY = canvas.height;
-                this.color = colors[Math.floor(random(0, colors.length))];
-                this.velocity = random(3, 5);
+                this.color = COLORS.FIREWORK[Math.floor(random(0, COLORS.FIREWORK.length))];
+                this.velocity = random(8, 12);
                 this.angle = Math.atan2(y - this.startY, x - this.startX);
                 this.vx = Math.cos(this.angle) * this.velocity;
                 this.vy = Math.sin(this.angle) * this.velocity;
-                this.acceleration = 0.05;
+                this.acceleration = CONFIG.GRAVITY;
                 this.brightness = random(50, 70);
-                this.targetRadius = 1;
                 this.reachedTarget = false;
+                this.exploded = false;
             }
             
             update() {
-                this.vy += this.acceleration;
-                this.x += this.vx;
-                this.y += this.vy;
-                
-                // 检查是否到达目标
-                if (distance(this.x, this.y, this.startX, this.startY) >= distance(this.startX, this.startY, this.startX, this.y)) {
-                    this.reachedTarget = true;
-                    // 生成粒子
-                    this.createParticles();
+                if (!this.reachedTarget) {
+                    this.vy += this.acceleration;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    
+                    // 检查是否到达目标
+                    if (distance(this.x, this.y, this.startX, this.startY) >= distance(this.startX, this.startY, this.startX, this.y)) {
+                        this.reachedTarget = true;
+                        this.explode();
+                    }
                 }
             }
             
-            createParticles() {
-                const particleCount = Math.floor(random(100, 200));
+            explode() {
+                const particleCount = Math.floor(random(80, 150));
                 for (let i = 0; i < particleCount; i++) {
-                    particles.push(new Particle(this.x, this.y, this.color));
+                    particles.push(new Particle(
+                        this.x, 
+                        this.y, 
+                        this.color
+                    ));
                 }
-                // 添加额外的金色粒子，增加华丽感
-                for (let i = 0; i < Math.floor(particleCount * 0.3); i++) {
-                    particles.push(new Particle(this.x, this.y, '#ffd700'));
-                }
+                this.exploded = true;
             }
             
             draw() {
-                ctx.beginPath();
-                ctx.moveTo(this.startX, this.startY);
-                ctx.lineTo(this.x, this.y);
-                ctx.strokeStyle = `hsl(${Math.random() * 360}, 100%, ${this.brightness}%)`;
-                ctx.lineWidth = 2;
-                ctx.stroke();
+                if (!this.reachedTarget) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.startX, this.startY);
+                    ctx.lineTo(this.x, this.y);
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
             }
         }
         
@@ -234,15 +299,15 @@
                 this.x = x;
                 this.y = y;
                 this.color = color;
-                this.velocity = random(2, 8);
+                this.velocity = random(2, 6);
                 this.angle = random(0, Math.PI * 2);
                 this.vx = Math.cos(this.angle) * this.velocity;
                 this.vy = Math.sin(this.angle) * this.velocity;
-                this.acceleration = 0.03;
-                this.friction = 0.97;
+                this.acceleration = CONFIG.GRAVITY;
+                this.friction = CONFIG.FRICTION;
                 this.life = 1;
-                this.decay = random(0.01, 0.025);
-                this.size = random(2, 6);
+                this.decay = random(0.01, 0.02);
+                this.size = random(2, 4);
             }
             
             update() {
@@ -269,28 +334,73 @@
             }
         }
         
-        // 自动生成烟花 - 增加频率
-        function autoFireworks() {
-            if (Math.random() < 0.05) {
-                fireworks.push(new Firework(
-                    random(canvas.width * 0.1, canvas.width * 0.9),
-                    random(canvas.height * 0.1, canvas.height * 0.7)
-                ));
+        // 绘制星星背景
+        function drawStars() {
+            stars.forEach(star => {
+                star.opacity += Math.sin(Date.now() * star.twinkleSpeed) * 0.02;
+                star.opacity = Math.max(0.3, Math.min(1, star.opacity));
+                
+                ctx.save();
+                ctx.globalAlpha = star.opacity;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = COLORS.STAR;
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+        
+        // 自动发射烟花
+        let autoFireworkInterval = null;
+        let isAutoMode = false;
+        
+        function startAutoFireworks() {
+            if (!isAutoMode) {
+                isAutoMode = true;
+                autoFireworkInterval = setInterval(() => {
+                    fireworks.push(new Firework(
+                        random(canvas.width * 0.1, canvas.width * 0.9),
+                        random(canvas.height * 0.1, canvas.height * 0.5)
+                    ));
+                }, 500);
+                autoBtn.textContent = '⏸️ 暂停自动';
+            } else {
+                stopAutoFireworks();
             }
+        }
+        
+        function stopAutoFireworks() {
+            isAutoMode = false;
+            if (autoFireworkInterval) {
+                clearInterval(autoFireworkInterval);
+                autoFireworkInterval = null;
+            }
+            autoBtn.textContent = '🔄 自动模式';
+        }
+        
+        // 清空画布
+        function clearCanvas() {
+            fireworks.length = 0;
+            particles.length = 0;
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         
         // 动画循环
         function animate() {
-            // 半透明黑色背景，产生拖尾效果
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            // 半透明背景，产生拖尾效果
+            ctx.fillStyle = COLORS.BACKGROUND;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制星星
+            drawStars();
             
             // 更新和绘制烟花
             for (let i = fireworks.length - 1; i >= 0; i--) {
                 fireworks[i].update();
                 fireworks[i].draw();
                 
-                if (fireworks[i].reachedTarget) {
+                if (fireworks[i].exploded) {
                     fireworks.splice(i, 1);
                 }
             }
@@ -305,64 +415,75 @@
                 }
             }
             
-            // 自动生成烟花
-            autoFireworks();
-            
-            // 递归调用
             requestAnimationFrame(animate);
         }
         
-        // 点击事件，添加烟花
-        canvas.addEventListener('click', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+        // 事件监听 - 支持点击和触摸
+        function handleFireworkLaunch(e) {
+            let x, y;
+            if (e.touches) {
+                // 触摸事件
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                x = e.touches[0].clientX - rect.left;
+                y = e.touches[0].clientY - rect.top;
+            } else {
+                // 点击事件
+                const rect = canvas.getBoundingClientRect();
+                x = e.clientX - rect.left;
+                y = e.clientY - rect.top;
+            }
             fireworks.push(new Firework(x, y));
-        });
+        }
         
-        // 触摸事件，支持手机端
-        canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            const rect = canvas.getBoundingClientRect();
-            const touch = e.touches[0];
-            const x = touch.clientX - rect.left;
-            const y = touch.clientY - rect.top;
-            fireworks.push(new Firework(x, y));
-        });
+        canvas.addEventListener('click', handleFireworkLaunch);
+        canvas.addEventListener('touchstart', handleFireworkLaunch);
         
         // 防止页面滚动
         document.addEventListener('touchmove', (e) => {
             e.preventDefault();
         }, { passive: false });
         
-        // 音乐控制
-        const music = document.getElementById('music');
+        // 控制按钮事件
         const playBtn = document.getElementById('playBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
+        const autoBtn = document.getElementById('autoBtn');
+        const clearBtn = document.getElementById('clearBtn');
         
         playBtn.addEventListener('click', () => {
-            music.muted = false;
-            music.play().catch(error => {
-                console.log('音乐播放失败:', error);
-            });
+            fireworks.push(new Firework(
+                random(canvas.width * 0.2, canvas.width * 0.8),
+                random(canvas.height * 0.2, canvas.height * 0.5)
+            ));
         });
         
-        pauseBtn.addEventListener('click', () => {
-            music.muted = true;
-        });
+        // 音乐控制
+        const music = document.getElementById('music');
+        const musicBtn = document.getElementById('musicBtn');
+        let isMusicPlaying = false;
         
-        // 点击屏幕也可以播放音乐
-        canvas.addEventListener('click', () => {
-            if (music.muted) {
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                music.muted = true;
+                musicBtn.textContent = '🎵 播放音乐';
+                isMusicPlaying = false;
+            } else {
                 music.muted = false;
                 music.play().catch(error => {
                     console.log('音乐播放失败:', error);
                 });
+                musicBtn.textContent = '🔇 暂停音乐';
+                isMusicPlaying = true;
             }
         });
         
+        autoBtn.addEventListener('click', startAutoFireworks);
+        clearBtn.addEventListener('click', clearCanvas);
+        
         // 开始动画
         animate();
+        
+        // 默认开启自动烟花模式
+        startAutoFireworks();
     </script>
 </body>
 </html>
